@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getStates, getCities } from "../../services/restaurantApi";
@@ -10,18 +11,24 @@ function SearchBar() {
   const [cities, setCities] = useState([]);
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
+
   const [loadingStates, setLoadingStates] = useState(false);
   const [loadingCities, setLoadingCities] = useState(false);
   const [error, setError] = useState("");
+
+  const [showStates, setShowStates] = useState(false);
+  const [showCities, setShowCities] = useState(false);
 
   useEffect(() => {
     const fetchStates = async () => {
       try {
         setLoadingStates(true);
         setError("");
+
         const data = await getStates();
         setStates(data);
       } catch (err) {
+        console.error("Error loading states:", err);
         setError("Unable to load states. Please try again.");
       } finally {
         setLoadingStates(false);
@@ -48,6 +55,7 @@ function SearchBar() {
         const data = await getCities(selectedState);
         setCities(data);
       } catch (err) {
+        console.error("Error loading cities:", err);
         setError("Unable to load cities. Please try again.");
       } finally {
         setLoadingCities(false);
@@ -56,6 +64,20 @@ function SearchBar() {
 
     fetchCities();
   }, [selectedState]);
+
+  const handleStateSelect = (state) => {
+    setSelectedState(state);
+    setSelectedCity("");
+    setShowStates(false);
+    setShowCities(false);
+    setError("");
+  };
+
+  const handleCitySelect = (city) => {
+    setSelectedCity(city);
+    setShowCities(false);
+    setError("");
+  };
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -75,44 +97,83 @@ function SearchBar() {
 
   return (
     <form className="restaurant-search-form" onSubmit={handleSearch}>
-      <div className="search-field" id="state">
+      <div
+        className="search-field custom-dropdown"
+        id="state"
+      >
         <span className="search-field-icon">⌖</span>
-        <select
-          id="stateSelect"
-          value={selectedState}
-          onChange={(event) => setSelectedState(event.target.value)}
-          disabled={loadingStates}
-          required
+
+        <button
+          type="button"
+          className="dropdown-trigger"
+          onClick={() => {
+            if (!loadingStates) {
+              setShowStates((previous) => !previous);
+              setShowCities(false);
+            }
+          }}
+          aria-expanded={showStates}
         >
-          <option value="">
-            {loadingStates ? "Loading states..." : "Choose State"}
-          </option>
-          {states.map((state) => (
-            <option key={state} value={state}>
-              {state}
-            </option>
-          ))}
-        </select>
+          {loadingStates
+            ? "Loading states..."
+            : selectedState || "Choose State"}
+          <span className="dropdown-arrow">▾</span>
+        </button>
+
+        {showStates && (
+          <ul className="dropdown-options">
+            {states.map((state) => (
+              <li
+                key={state}
+                onClick={() => handleStateSelect(state)}
+                role="option"
+                aria-selected={selectedState === state}
+              >
+                {state}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <div className="search-field" id="city">
+      <div
+        className={`search-field custom-dropdown ${
+          !selectedState ? "dropdown-disabled" : ""
+        }`}
+        id="city"
+      >
         <span className="search-field-icon">⌕</span>
-        <select
-          id="citySelect"
-          value={selectedCity}
-          onChange={(event) => setSelectedCity(event.target.value)}
+
+        <button
+          type="button"
+          className="dropdown-trigger"
           disabled={!selectedState || loadingCities}
-          required
+          onClick={() => {
+            setShowCities((previous) => !previous);
+            setShowStates(false);
+          }}
+          aria-expanded={showCities}
         >
-          <option value="">
-            {loadingCities ? "Loading cities..." : "Choose City"}
-          </option>
-          {cities.map((city) => (
-            <option key={city} value={city}>
-              {city}
-            </option>
-          ))}
-        </select>
+          {loadingCities
+            ? "Loading cities..."
+            : selectedCity || "Choose City"}
+          <span className="dropdown-arrow">▾</span>
+        </button>
+
+        {showCities && (
+          <ul className="dropdown-options">
+            {cities.map((city) => (
+              <li
+                key={city}
+                onClick={() => handleCitySelect(city)}
+                role="option"
+                aria-selected={selectedCity === city}
+              >
+                {city}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <button type="submit" id="searchBtn">
