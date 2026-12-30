@@ -1,0 +1,120 @@
+.patient-caring-section {
+  width: 100%;
+  background-color: #eaf3ff;
+  margin-top: 40px;
+  overflow: hidden;
+}
+
+.patient-caring-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 330px;
+  margin: 0 auto;
+  padding: 40px 35px 0;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Left Content */
+
+.patient-caring-content {
+  flex: 1;
+  align-self: center;
+  padding-bottom: 40px;
+}
+
+.patient-caring-subheading {
+  color: #42b5e8;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  margin: 0 0 12px;
+}
+
+.patient-caring-heading {
+  color: #1769aa;
+  font-size: 38px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.patient-caring-description {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 550px;
+  margin: 0;
+}
+
+/* Right Image */
+
+.patient-caring-image {
+  flex: 0 0 42%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.patient-caring-image img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+  align-self: flex-end;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .patient-caring-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 35px 25px 0;
+  }
+
+  .patient-caring-content {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 0;
+  }
+
+  .patient-caring-heading {
+    font-size: 30px;
+  }
+
+  .patient-caring-description {
+    font-size: 14px;
+    margin: 0 auto;
+  }
+
+  .patient-caring-image {
+    width: 100%;
+    flex: none;
+    justify-content: center;
+  }
+
+  .patient-caring-image img {
+    width: 100%;
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .patient-caring-container {
+    padding: 30px 18px 0;
+  }
+
+  .patient-caring-heading {
+    font-size: 26px;
+  }
+
+  .patient-caring-subheading {
+    font-size: 12px;
+  }
+}

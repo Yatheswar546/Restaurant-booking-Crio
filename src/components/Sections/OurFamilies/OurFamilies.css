@@ -1,0 +1,151 @@
+.our-families-section {
+  width: 100%;
+  padding: 65px 7%;
+  background-color: #eaf3ff;
+  margin-top: 35px;
+}
+
+.our-families-container {
+  max-width: 1150px;
+  width: 100%;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 65px;
+}
+
+/* Left Side Logo */
+
+.our-families-logo {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.our-families-logo img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Right Side Content */
+
+.our-families-content {
+  flex: 1;
+}
+
+.experience-heading {
+  color: #42b5e8;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reservation-heading {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  line-height: 1.2;
+}
+
+.table-text {
+  color: #1769aa;
+}
+
+.reservation-text {
+  color: #36aee5;
+}
+
+.reservation-description {
+  color: #666666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+  max-width: 650px;
+}
+
+/* Feature List */
+
+.reservation-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reservation-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+
+  color: #444444;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.reservation-features li img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .our-families-section {
+    padding: 40px 6%;
+  }
+
+  .our-families-container {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .our-families-logo {
+    flex: auto;
+    width: 100%;
+  }
+
+  .our-families-logo img {
+    max-width: 240px;
+  }
+
+  .our-families-content {
+    width: 100%;
+  }
+
+  .reservation-heading {
+    font-size: 30px;
+  }
+
+  .reservation-description {
+    font-size: 14px;
+  }
+
+  .reservation-features {
+    display: inline-block;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .our-families-logo img {
+    max-width: 200px;
+  }
+
+  .reservation-heading {
+    font-size: 26px;
+  }
+
+  .experience-heading {
+    font-size: 13px;
+  }
+}

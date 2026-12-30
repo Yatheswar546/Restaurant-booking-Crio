@@ -1,0 +1,70 @@
+.icon-card {
+  flex: 1;
+  min-width: 0;
+  min-height: 125px;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid #e5eaf0;
+  border-radius: 6px;
+  background-color: #ffffff;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.icon-card:hover {
+  border-color: #b8dfff;
+}
+
+.icon-card.active {
+  background-color: #eaf5ff;
+  border: 2px solid #c5e5ff;
+}
+
+.icon-card-image {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.icon-card p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #252525;
+  transition: color 0.25s ease;
+}
+
+.icon-card.active p {
+  color: #007bcb;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .icon-card {
+    min-height: 105px;
+    padding: 10px 5px;
+  }
+
+  .icon-card-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon-card p {
+    font-size: 12px;
+  }
+}

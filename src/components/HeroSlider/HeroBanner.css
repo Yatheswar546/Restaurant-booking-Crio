@@ -1,0 +1,138 @@
+.hero-banner-section {
+  width: 100%;
+  background-color: #eaf3ff;
+  overflow: hidden;
+}
+
+.hero-banner-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 380px;
+  margin: 0 auto;
+  padding: 35px 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+
+  box-sizing: border-box;
+}
+
+/* Left Content */
+
+.hero-banner-content {
+  flex: 1;
+  max-width: 570px;
+}
+
+.hero-banner-subtitle {
+  color: #555555;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.hero-banner-heading {
+  color: #222222;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 15px;
+}
+
+.hero-banner-heading span {
+  color: #36aee5;
+}
+
+.hero-banner-description {
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+.hero-banner-button {
+  display: inline-block;
+  padding: 11px 22px;
+
+  background-color: #36aee5;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.hero-banner-button:hover {
+  background-color: #1769aa;
+}
+
+/* Right Chef Image */
+
+.hero-banner-image {
+  flex: 0 0 42%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-banner-image img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .hero-banner-container {
+    min-height: auto;
+    padding: 35px 25px;
+    gap: 20px;
+  }
+
+  .hero-banner-heading {
+    font-size: 32px;
+  }
+
+  .hero-banner-image {
+    flex-basis: 40%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .hero-banner-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 20px 20px;
+  }
+
+  .hero-banner-content {
+    width: 100%;
+  }
+
+  .hero-banner-heading {
+    font-size: 30px;
+  }
+
+  .hero-banner-description {
+    font-size: 13px;
+  }
+
+  .hero-banner-image {
+    width: 100%;
+    flex: none;
+  }
+
+  .hero-banner-image img {
+    max-width: 280px;
+  }
+}

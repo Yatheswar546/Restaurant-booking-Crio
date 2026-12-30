@@ -1,0 +1,188 @@
+.booking-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  
+  .booking-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+  }
+  
+  .booking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  .booking-header h2 {
+    font-size: 23px;
+    color: #1769aa;
+    margin: 0;
+  }
+  
+  .close-button {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: #555;
+  }
+  
+  .booking-restaurant-info {
+    background: #f5f7fb;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .booking-restaurant-info h3 {
+    color: #222;
+    margin: 0 0 10px;
+  }
+  
+  .booking-restaurant-info p {
+    color: #666;
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  
+  .booking-date-section {
+    margin-bottom: 25px;
+  }
+  
+  .booking-date-section p {
+    color: #1769aa;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  
+  .booking-date-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .booking-date-section input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  
+  .booking-date-section small {
+    display: block;
+    color: #777;
+    margin-top: 8px;
+  }
+  
+  .time-slots-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+  }
+  
+  .time-period {
+    margin-bottom: 20px;
+  }
+  
+  .time-period p {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .time-slot-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .time-slot {
+    padding: 9px 15px;
+    border: 1px solid #1769aa;
+    border-radius: 6px;
+    background: #fff;
+    color: #1769aa;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .time-slot:hover,
+  .time-slot.selected {
+    background: #1769aa;
+    color: #fff;
+  }
+  
+  .booking-error {
+    color: #c62828;
+    background: #ffebee;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .booking-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+  }
+  
+  .cancel-booking-button,
+  .confirm-booking-button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .cancel-booking-button {
+    background: #eeeeee;
+    color: #333;
+  }
+  
+  .confirm-booking-button {
+    background: #1769aa;
+    color: #fff;
+  }
+  
+  .confirm-booking-button:hover {
+    background: #0d4f85;
+  }
+  
+  @media (max-width: 480px) {
+    .booking-modal {
+      padding: 18px;
+    }
+  
+    .booking-header h2 {
+      font-size: 20px;
+    }
+  
+    .booking-actions {
+      flex-direction: column;
+    }
+  
+    .time-slot {
+      flex: 1 1 40%;
+    }
+  }
+  

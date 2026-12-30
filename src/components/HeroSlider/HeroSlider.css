@@ -1,0 +1,62 @@
+.hero-slider-section {
+  width: 100%;
+  max-width: 980px;
+  margin: 35px auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.restaurant-hero-swiper {
+  width: 100%;
+  padding-bottom: 30px;
+  overflow: hidden;
+}
+
+.hero-slide {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #fff;
+}
+
+.hero-slide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.restaurant-hero-swiper .swiper-button-next,
+.restaurant-hero-swiper .swiper-button-prev {
+  color: #1769aa;
+  background: rgba(255, 255, 255, 0.9);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.restaurant-hero-swiper .swiper-button-next::after,
+.restaurant-hero-swiper .swiper-button-prev::after {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.restaurant-hero-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.restaurant-hero-swiper .swiper-pagination-bullet {
+  background: #1769aa;
+  opacity: 0.4;
+}
+
+.restaurant-hero-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .hero-slider-section {
+    max-width: 320px;
+  }
+}

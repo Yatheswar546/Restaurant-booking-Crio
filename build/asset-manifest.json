@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/static/css/main.c27edd72.css",
+    "main.js": "/static/js/main.909232a8.js",
+    "static/media/diningfaq.jpeg": "/static/media/diningfaq.912c4853e5d987fab1de.jpeg",
+    "static/media/chef.png": "/static/media/chef.fc92ec2d7a9338de6d2c.png",
+    "static/media/restoffer1.png": "/static/media/restoffer1.1cc6691ba6c5c0a0d7a9.png",
+    "static/media/restoffer2.png": "/static/media/restoffer2.d07af74ef71ef0fe362f.png",
+    "static/media/restaurant-logo.png": "/static/media/restaurant-logo.52440612793e1cf12e9a.png",
+    "static/media/restaurant-team.png": "/static/media/restaurant-team.631011b2bd64b795c8f3.png",
+    "index.html": "/index.html",
+    "main.c27edd72.css.map": "/static/css/main.c27edd72.css.map",
+    "main.909232a8.js.map": "/static/js/main.909232a8.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c27edd72.css",
+    "static/js/main.909232a8.js"
+  ]
+}

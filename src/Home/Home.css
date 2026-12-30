@@ -1,0 +1,29 @@
+.search-services-wrapper {
+  width: 100%;
+  padding: 35px 20px;
+  background: #ffffff;
+}
+
+.search-services-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 25px 30px 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* Remove the separate section spacing from HeroServices */
+.search-services-container .hero-services {
+  padding: 30px 0 0;
+}
+
+@media (max-width: 650px) {
+  .search-services-wrapper {
+    padding: 20px 12px;
+  }
+
+  .search-services-container {
+    padding: 20px 14px;
+  }
+}

@@ -1,0 +1,267 @@
+.download-app-section {
+  width: 100%;
+  background-color: #eaf3ff;
+  margin-top: 35px;
+  overflow: hidden;
+}
+
+.download-app-container {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 330px;
+  margin: 0 auto;
+  padding: 35px 35px 0;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 55px;
+}
+
+/* Left Side Image */
+
+.download-app-image {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.download-app-image img {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+  align-self: flex-end;
+}
+
+/* Right Side Content */
+
+.download-app-content {
+  flex: 1;
+  align-self: center;
+  padding-bottom: 35px;
+}
+
+.download-app-heading-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.download-app-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.download-text,
+.app-text {
+  color: #1769aa;
+}
+
+.restaurant-text {
+  color: #36aee5;
+}
+
+/* Decorative Arrow */
+
+.download-app-arrow {
+  position: absolute;
+  width: 45px;
+  height: 65px;
+  object-fit: contain;
+  right: calc(100% + 8px);
+  top: 35px;
+}
+
+/* SMS Form */
+
+.sms-form-container {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 15px;
+}
+
+.sms-form-label {
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.sms-form {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+}
+
+.sms-form input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  outline: none;
+  font-size: 13px;
+  background: #fff;
+}
+
+.sms-form input:focus {
+  border-color: #36aee5;
+}
+
+.sms-form button {
+  min-width: 105px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 4px;
+  background: #36aee5;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sms-form button:hover {
+  background: #1769aa;
+}
+
+.sms-form-message {
+  font-size: 12px;
+  color: #1769aa;
+  margin-top: 8px;
+}
+
+/* App Store Badges */
+
+.download-app-stores {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.download-app-stores a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 13px;
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.2s ease;
+}
+
+.download-app-stores a:hover {
+  background: #333333;
+}
+
+.download-app-stores img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.download-app-stores span {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .download-app-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 35px 25px 0;
+  }
+
+  .download-app-image {
+    width: 100%;
+    flex: none;
+  }
+
+  .download-app-image img {
+    max-width: 300px;
+  }
+
+  .download-app-content {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 25px;
+  }
+
+  .download-app-heading {
+    font-size: 28px;
+  }
+
+  .download-app-heading-wrapper {
+    margin-top: 10px;
+  }
+
+  .download-app-arrow {
+    display: none;
+  }
+
+  .sms-form-container {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .download-app-stores {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .download-app-container {
+    padding: 30px 18px 0;
+  }
+
+  .download-app-heading {
+    font-size: 24px;
+  }
+
+  .sms-form {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .sms-form input {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .sms-form button {
+    width: 100%;
+    height: 46px;
+  }
+
+  .download-app-stores {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
