@@ -130,7 +130,7 @@ function SearchBar() {
         >
           {loadingStates
             ? "Loading states..."
-            : selectedState || "Choose State"}
+            : selectedState || "Choose State - Updated"}
 
           <span className="dropdown-arrow">▾</span>
         </button>
