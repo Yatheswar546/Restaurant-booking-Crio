@@ -9,6 +9,7 @@ function SearchBar() {
 
   const [states, setStates] = useState([]);
   const [cities, setCities] = useState([]);
+
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
 
@@ -19,6 +20,7 @@ function SearchBar() {
   const [showStates, setShowStates] = useState(false);
   const [showCities, setShowCities] = useState(false);
 
+  // Fetch states when the component loads
   useEffect(() => {
     const fetchStates = async () => {
       try {
@@ -26,6 +28,10 @@ function SearchBar() {
         setError("");
 
         const data = await getStates();
+
+        console.log("States API response:", data);
+        console.log("Texas available:", data.includes("Texas"));
+
         setStates(data);
       } catch (err) {
         console.error("Error loading states:", err);
@@ -38,6 +44,7 @@ function SearchBar() {
     fetchStates();
   }, []);
 
+  // Fetch cities whenever the selected state changes
   useEffect(() => {
     if (!selectedState) {
       setCities([]);
@@ -65,6 +72,7 @@ function SearchBar() {
     fetchCities();
   }, [selectedState]);
 
+  // Handle state selection
   const handleStateSelect = (state) => {
     setSelectedState(state);
     setSelectedCity("");
@@ -73,12 +81,14 @@ function SearchBar() {
     setError("");
   };
 
+  // Handle city selection
   const handleCitySelect = (city) => {
     setSelectedCity(city);
     setShowCities(false);
     setError("");
   };
 
+  // Handle restaurant search
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -96,27 +106,32 @@ function SearchBar() {
   };
 
   return (
-    <form className="restaurant-search-form" onSubmit={handleSearch}>
+    <form
+      className="restaurant-search-form"
+      onSubmit={handleSearch}
+    >
+      {/* State Dropdown */}
       <div
         className="search-field custom-dropdown"
         id="state"
+        onClick={() => {
+          if (!loadingStates) {
+            setShowStates((previous) => !previous);
+            setShowCities(false);
+          }
+        }}
       >
         <span className="search-field-icon">⌖</span>
 
         <button
           type="button"
           className="dropdown-trigger"
-          onClick={() => {
-            if (!loadingStates) {
-              setShowStates((previous) => !previous);
-              setShowCities(false);
-            }
-          }}
           aria-expanded={showStates}
         >
           {loadingStates
             ? "Loading states..."
             : selectedState || "Choose State"}
+
           <span className="dropdown-arrow">▾</span>
         </button>
 
@@ -125,7 +140,10 @@ function SearchBar() {
             {states.map((state) => (
               <li
                 key={state}
-                onClick={() => handleStateSelect(state)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleStateSelect(state);
+                }}
                 role="option"
                 aria-selected={selectedState === state}
               >
@@ -136,11 +154,18 @@ function SearchBar() {
         )}
       </div>
 
+      {/* City Dropdown */}
       <div
         className={`search-field custom-dropdown ${
           !selectedState ? "dropdown-disabled" : ""
         }`}
         id="city"
+        onClick={() => {
+          if (selectedState && !loadingCities) {
+            setShowCities((previous) => !previous);
+            setShowStates(false);
+          }
+        }}
       >
         <span className="search-field-icon">⌕</span>
 
@@ -148,15 +173,12 @@ function SearchBar() {
           type="button"
           className="dropdown-trigger"
           disabled={!selectedState || loadingCities}
-          onClick={() => {
-            setShowCities((previous) => !previous);
-            setShowStates(false);
-          }}
           aria-expanded={showCities}
         >
           {loadingCities
             ? "Loading cities..."
             : selectedCity || "Choose City"}
+
           <span className="dropdown-arrow">▾</span>
         </button>
 
@@ -165,7 +187,10 @@ function SearchBar() {
             {cities.map((city) => (
               <li
                 key={city}
-                onClick={() => handleCitySelect(city)}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleCitySelect(city);
+                }}
                 role="option"
                 aria-selected={selectedCity === city}
               >
@@ -176,10 +201,15 @@ function SearchBar() {
         )}
       </div>
 
-      <button type="submit" id="searchBtn">
+      {/* Search Button */}
+      <button
+        type="submit"
+        id="searchBtn"
+      >
         <span>⌕</span> Search
       </button>
 
+      {/* Error Message */}
       {error && (
         <p className="search-error" role="alert">
           {error}
