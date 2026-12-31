@@ -55,7 +55,6 @@ function SearchBar() {
       try {
         setLoadingCities(true);
         setError("");
-
         setCities([]);
         setSelectedCity("");
 
@@ -121,7 +120,10 @@ function SearchBar() {
   };
 
   return (
-    <form className="restaurant-search-form" onSubmit={handleSearch}>
+    <form
+      className="restaurant-search-form"
+      onSubmit={handleSearch}
+    >
       {/* State Dropdown */}
       <div
         className="search-field custom-dropdown"
@@ -129,10 +131,8 @@ function SearchBar() {
         onClick={() => {
           console.log("STATE CONTAINER CLICKED");
 
-          if (!loadingStates) {
-            setShowStates((previous) => !previous);
-            setShowCities(false);
-          }
+          setShowStates((previous) => !previous);
+          setShowCities(false);
         }}
       >
         <span className="search-field-icon">⌖</span>
@@ -170,17 +170,14 @@ function SearchBar() {
 
       {/* City Dropdown */}
       <div
-        className={`search-field custom-dropdown ${
-          !selectedState ? "dropdown-disabled" : ""
-        }`}
+        className={`search-field custom-dropdown ${!selectedState ? "dropdown-disabled" : ""
+          }`}
         id="city"
         onClick={() => {
           console.log("CITY CONTAINER CLICKED");
 
-          if (selectedState && !loadingCities) {
-            setShowCities((previous) => !previous);
-            setShowStates(false);
-          }
+          setShowCities((previous) => !previous);
+          setShowStates(false);
         }}
       >
         <span className="search-field-icon">⌕</span>
@@ -188,10 +185,12 @@ function SearchBar() {
         <button
           type="button"
           className="dropdown-trigger"
-          disabled={!selectedState || loadingCities}
+          disabled={!selectedState}
           aria-expanded={showCities}
         >
-          {loadingCities ? "Loading cities..." : selectedCity || "Choose City"}
+          {loadingCities
+            ? "Loading cities..."
+            : selectedCity || "Choose City"}
 
           <span className="dropdown-arrow">▾</span>
         </button>
@@ -216,7 +215,10 @@ function SearchBar() {
       </div>
 
       {/* Search Button */}
-      <button type="submit" id="searchBtn">
+      <button
+        type="submit"
+        id="searchBtn"
+      >
         <span>⌕</span> Search
       </button>
 
