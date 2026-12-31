@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getStates, getCities } from "../../services/restaurantApi";
@@ -56,10 +55,17 @@ function SearchBar() {
       try {
         setLoadingCities(true);
         setError("");
+
         setCities([]);
         setSelectedCity("");
 
+        console.log("Selected state:", selectedState);
+
         const data = await getCities(selectedState);
+
+        console.log("Cities API response:", data);
+        console.log("Austin available:", data.includes("Austin"));
+
         setCities(data);
       } catch (err) {
         console.error("Error loading cities:", err);
@@ -74,6 +80,8 @@ function SearchBar() {
 
   // Handle state selection
   const handleStateSelect = (state) => {
+    console.log("SELECTED STATE:", state);
+
     setSelectedState(state);
     setSelectedCity("");
     setShowStates(false);
@@ -83,6 +91,8 @@ function SearchBar() {
 
   // Handle city selection
   const handleCitySelect = (city) => {
+    console.log("SELECTED CITY:", city);
+
     setSelectedCity(city);
     setShowCities(false);
     setError("");
@@ -91,6 +101,11 @@ function SearchBar() {
   // Handle restaurant search
   const handleSearch = (event) => {
     event.preventDefault();
+
+    console.log("Searching with:", {
+      state: selectedState,
+      city: selectedCity,
+    });
 
     if (!selectedState || !selectedCity) {
       setError("Please select both state and city.");
@@ -106,15 +121,14 @@ function SearchBar() {
   };
 
   return (
-    <form
-      className="restaurant-search-form"
-      onSubmit={handleSearch}
-    >
+    <form className="restaurant-search-form" onSubmit={handleSearch}>
       {/* State Dropdown */}
       <div
         className="search-field custom-dropdown"
         id="state"
         onClick={() => {
+          console.log("STATE CONTAINER CLICKED");
+
           if (!loadingStates) {
             setShowStates((previous) => !previous);
             setShowCities(false);
@@ -161,6 +175,8 @@ function SearchBar() {
         }`}
         id="city"
         onClick={() => {
+          console.log("CITY CONTAINER CLICKED");
+
           if (selectedState && !loadingCities) {
             setShowCities((previous) => !previous);
             setShowStates(false);
@@ -175,9 +191,7 @@ function SearchBar() {
           disabled={!selectedState || loadingCities}
           aria-expanded={showCities}
         >
-          {loadingCities
-            ? "Loading cities..."
-            : selectedCity || "Choose City"}
+          {loadingCities ? "Loading cities..." : selectedCity || "Choose City"}
 
           <span className="dropdown-arrow">▾</span>
         </button>
@@ -202,10 +216,7 @@ function SearchBar() {
       </div>
 
       {/* Search Button */}
-      <button
-        type="submit"
-        id="searchBtn"
-      >
+      <button type="submit" id="searchBtn">
         <span>⌕</span> Search
       </button>
 
